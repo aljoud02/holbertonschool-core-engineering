@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
-"""
-WebSocket echo server.
-"""
+"""Minimal asynchronous WebSocket echo server."""
+
 import asyncio
 import websockets
 
 
 async def connection_handler(websocket):
-    """Handler for WebSocket connections."""
+    """Receive text messages from a client and echo them back unchanged."""
     async for message in websocket:
         await websocket.send(message)
 
 
 async def main():
-    """Starts the WebSocket server."""
-    async with websockets.serve(connection_handler, "localhost", 8765):
-        await asyncio.Future()  # Run forever
+    """Start the WebSocket server on 127.0.0.1:8765."""
+    async with websockets.serve(connection_handler, "127.0.0.1", 8765):
+        await asyncio.Future()
 
 
 if __name__ == "__main__":
