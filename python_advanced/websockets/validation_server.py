@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""
-WebSocket server with validation.
-"""
+"""Asynchronous WebSocket server with message validation."""
+
 import asyncio
 import websockets
 from websockets.exceptions import ConnectionClosed
 
 
 async def connection_handler(websocket):
-    """Handler for WebSocket connections with message validation."""
+    """Validate incoming text messages and respond accordingly."""
     try:
         async for message in websocket:
             if len(message.strip()) == 0:
@@ -20,9 +19,9 @@ async def connection_handler(websocket):
 
 
 async def main():
-    """Starts the WebSocket server."""
-    async with websockets.serve(connection_handler, "localhost", 8765):
-        await asyncio.Future()  # Run forever
+    """Start the validation WebSocket server on 127.0.0.1:8765."""
+    async with websockets.serve(connection_handler, "127.0.0.1", 8765):
+        await asyncio.Future()
 
 
 if __name__ == "__main__":
